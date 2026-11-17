@@ -1,33 +1,100 @@
-// ดึง Element ปุ่มทักทายและกล่องข้อความ
-const greetingBtn = document.getElementById('greetingBtn');
-const message = document.getElementById('message');
 
-// รายการข้อความทักทาย
-const greetings = [
-    'สวัสดีฮ้าฟฟู้ววว ยินดีย์ที่ได้รู้จักค์ ✨',
-    'ยินดีต้อนรับสู่ My Developer Portfolio 🌸',
-    'ขอให้วันนี้เป็นวันที่สดใสและเขียนโค้ดราบรื่นนะ! 💻💖',
-    '“การบ้านส่งให้ครู เลิฟยูส่งให้เธอ” ขอบคุณที่แวะมาเยี่ยมชมนะฮะ 🧸'
-];
+// --------------------------------------------------------------------------
+// ส่วนที่ 1: ระบบข้อความต้อนรับผู้เข้าชม (Personalized Welcome)
+// --------------------------------------------------------------------------
+// 1.1 ใช้ prompt() รับชื่อผู้เข้าชมเว็บไซต์
+// 1.2 ใช้ตัวแปรจัดเก็บชื่อผู้เข้าชม
+let visitorName = prompt("กรุณากรอกชื่อของคุณเพื่อเข้าชมเว็บไซต์ Portfolio:");
 
-let currentIndex = 0;
+// ดึง Element ที่ใช้แสดงผลข้อความต้อนรับบนหน้าเว็บไซต์
+const welcomeText = document.getElementById("welcomeText");
+const changeNameBtn = document.getElementById("changeNameBtn");
 
-// ตรวจสอบและเพิ่ม Event Listener ให้กับปุ่มทักทาย
-if (greetingBtn && message) {
-    greetingBtn.addEventListener('click', function () {
-        // เปลี่ยนข้อความทักทายแบบหมุนเวียน
-        message.textContent = greetings[currentIndex];
-        
-        // เพิ่มเอฟเฟกต์แอนิเมชันให้ข้อความเด้งเบาๆ
-        message.style.transform = 'scale(1.08)';
-        message.style.transition = 'transform 0.2s ease, color 0.2s ease';
-        message.style.color = '#d84b7d';
+// 1.3 ฟังก์ชันแสดงข้อความต้อนรับบนหน้าเว็บไซต์
+function displayWelcomeMessage(name) {
+  if (welcomeText) {
+    if (name && name.trim() !== "") {
+      // แสดงข้อความต้อนรับ เช่น "ยินดีต้อนรับคุณ ... เข้าสู่เว็บไซต์ Portfolio ของฉัน"
+      welcomeText.textContent = `ยินดีต้อนรับคุณ ${name.trim()} เข้าสู่เว็บไซต์ Portfolio ของฉัน`;
+    } else {
+      // กรณีผู้ใช้กด Cancel หรือไม่ได้กรอกชื่อ ให้มีข้อความต้อนรับเริ่มต้น
+      welcomeText.textContent = "ยินดีต้อนรับคุณผู้เยี่ยมชม เข้าสู่เว็บไซต์ Portfolio ของฉัน";
+    }
+  }
+}
 
-        setTimeout(() => {
-            message.style.transform = 'scale(1)';
-        }, 200);
+// เรียกใช้เพื่อแสดงผลบนหน้าเว็บไซต์ทันที
+displayWelcomeMessage(visitorName);
 
-        // เลื่อน index ข้อความถัดไป
-        currentIndex = (currentIndex + 1) % greetings.length;
-    });
+// เพิ่มความสามารถให้ผู้ใช้กดปุ่มแก้ไขชื่อเพื่อทดสอบ prompt() ได้อีกครั้ง
+if (changeNameBtn) {
+  changeNameBtn.addEventListener("click", function () {
+    let newName = prompt("กรุณากรอกชื่อของคุณใหม่:");
+    if (newName !== null) {
+      visitorName = newName;
+      displayWelcomeMessage(visitorName);
+    }
+  });
+}
+
+
+// --------------------------------------------------------------------------
+// ส่วนที่ 2: ระบบประมาณการค่าบริการพัฒนาเว็บไซต์ (Website Cost Estimator)
+// --------------------------------------------------------------------------
+// 2.1 กำหนดราคาค่าพัฒนาเว็บไซต์หน้าละ 500 บาท
+const PRICE_PER_PAGE = 500;
+
+// ดึง Element สำหรับปุ่มและการแสดงผลบนหน้าเว็บไซต์
+const calculateCostBtn = document.getElementById("calculateCostBtn");
+const pageCountResult = document.getElementById("pageCountResult");
+const totalCostResult = document.getElementById("totalCostResult");
+const costSummaryText = document.getElementById("costSummaryText");
+
+// ฟังก์ชันคำนวณและแสดงผลค่าบริการ
+function calculateWebsiteCost() {
+  // 2.2 ใช้ prompt() รับจำนวนหน้าที่ต้องการ
+  let inputPages = prompt("กรุณากรอกจำนวนหน้าที่ต้องการพัฒนาเว็บไซต์ (คิดราคาหน้าละ 500 บาท):");
+
+  // กรณีผู้ใช้กด Cancel ไม่ต้องประมวลผลต่อ
+  if (inputPages === null) {
+    return;
+  }
+
+  // 2.3 ใช้ Number() แปลงข้อมูลเป็นตัวเลข
+  let pageCount = Number(inputPages);
+
+  // ตรวจสอบความถูกต้องของข้อมูล (ต้องเป็นตัวเลขที่ถูกต้องและมากกว่า 0)
+  if (isNaN(pageCount) || pageCount <= 0 || !Number.isInteger(pageCount)) {
+    alert("⚠️ ข้อผิดพลาด: กรุณากรอกจำนวนหน้าเป็นตัวเลขจำนวนเต็มที่มากกว่า 0 ค่ะ");
+    return;
+  }
+
+  // 2.4 คำนวณค่าบริการทั้งหมด (จำนวนหน้า × 500)
+  let totalCost = pageCount * PRICE_PER_PAGE;
+
+  // 2.5 แสดงจำนวนหน้าและค่าบริการรวมบนหน้าเว็บไซต์
+  if (pageCountResult) {
+    pageCountResult.textContent = `${pageCount.toLocaleString()} หน้า`;
+  }
+  if (totalCostResult) {
+    totalCostResult.textContent = `${totalCost.toLocaleString()} บาท`;
+  }
+  if (costSummaryText) {
+    costSummaryText.innerHTML = `✅ <strong>สรุปรายการ:</strong> พัฒนาเว็บไซต์จำนวน <strong>${pageCount} หน้า</strong> (อัตราหน้าละ 500 บาท) ค่าบริการรวมทั้งสิ้น <span class="summary-total-highlight">${totalCost.toLocaleString()} บาท</span>`;
+  }
+}
+
+// ผูกเหตุการณ์เมื่อผู้ใช้คลิกปุ่มประมาณการค่าบริการ
+if (calculateCostBtn) {
+  calculateCostBtn.addEventListener("click", calculateWebsiteCost);
+}
+
+
+const greetingBtn = document.getElementById("greetingBtn");
+const greetingMessage = document.getElementById("greetingMessage");
+
+if (greetingBtn && greetingMessage) {
+  greetingBtn.addEventListener("click", function () {
+    greetingMessage.textContent = "สวัสดีฮ้าฟฟ ยินดีที่ได้รู้จัก!";
+  });
 }

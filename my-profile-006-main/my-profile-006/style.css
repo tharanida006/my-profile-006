@@ -120,6 +120,89 @@ body {
 }
 
 /* ===================================================
+   ส่วนที่ 1: Welcome Section (ข้อความต้อนรับผู้เข้าชม)
+   =================================================== */
+.welcome-section {
+    padding: 20px 0 10px;
+}
+
+.welcome-banner {
+    background: linear-gradient(135deg, #fff0f5, #ffe4ed, #ffd6e7);
+    border: 2px solid #ffb8d4;
+    border-radius: 20px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 8px 28px rgba(255, 105, 180, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+/* มุมประดับ */
+.welcome-banner::before {
+    content: '✨';
+    position: absolute;
+    top: 12px;
+    left: 18px;
+    font-size: 1.3rem;
+    opacity: 0.6;
+}
+
+.welcome-banner::after {
+    content: '🌸';
+    position: absolute;
+    bottom: 12px;
+    right: 18px;
+    font-size: 1.3rem;
+    opacity: 0.6;
+}
+
+.welcome-icon-wrapper {
+    margin-bottom: 10px;
+}
+
+.welcome-icon {
+    font-size: 2.4rem;
+    display: inline-block;
+    animation: wave 1.6s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(20deg); }
+    50% { transform: rotate(-10deg); }
+    75% { transform: rotate(14deg); }
+}
+
+.welcome-text {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #c93b6e;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.btn-change-name {
+    background: #ffffff;
+    color: #d84b7d;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 10px 22px;
+    border: 2px solid #ffb8d4;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-change-name:hover {
+    background: #ff69b4;
+    color: #ffffff;
+    border-color: #ff69b4;
+    box-shadow: 0 4px 14px rgba(255, 105, 180, 0.35);
+    transform: translateY(-2px);
+}
+
+/* ===================================================
    About Me Section
    =================================================== */
 .about-section {
@@ -313,9 +396,6 @@ body {
 }
 
 /* ===================================================
-   Projects Section
-   =================================================== */
-/* ===================================================
    Projects Section (จัดกึ่งกลางสำหรับการ์ดเดี่ยว)
    =================================================== */
 .projects-grid {
@@ -425,6 +505,151 @@ body {
 }
 
 /* ===================================================
+   ส่วนที่ 2: Estimator Section (ประมาณการค่าบริการ)
+   =================================================== */
+.estimator-section {
+    background: linear-gradient(180deg, #ffffff, #fff8fa);
+    border-top: 1px dashed #ffd6e0;
+}
+
+.estimator-card {
+    background: #ffffff;
+    border: 2px solid #ffe1ea;
+    border-radius: 24px;
+    padding: 36px 32px;
+    max-width: 640px;
+    margin: 0 auto;
+    box-shadow: 0 10px 36px rgba(216, 75, 125, 0.1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ประดับมุมบนขวา */
+.estimator-card::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255, 182, 210, 0.3), transparent);
+    border-radius: 50%;
+}
+
+.estimator-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.estimator-icon {
+    font-size: 2rem;
+}
+
+.estimator-header h3 {
+    font-size: 1.35rem;
+    color: #c93b6e;
+    font-weight: 700;
+}
+
+.estimator-desc {
+    font-size: 0.95rem;
+    color: #8c5d67;
+    max-width: 480px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+}
+
+.btn-calculate {
+    background: linear-gradient(135deg, #ff7597, #e84b8a);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 15px 36px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(232, 75, 138, 0.35);
+    transition: all 0.3s ease;
+    margin-bottom: 28px;
+    letter-spacing: 0.3px;
+}
+
+.btn-calculate:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(232, 75, 138, 0.45);
+    background: linear-gradient(135deg, #f05e83, #d43b78);
+}
+
+.btn-calculate:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 14px rgba(232, 75, 138, 0.3);
+}
+
+.estimator-result {
+    background: #fff8fa;
+    border: 1px solid #ffe1ea;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.result-row:first-child {
+    border-bottom: 1px dashed #ffd6e0;
+}
+
+.result-label {
+    font-size: 1rem;
+    color: #7b4f59;
+    font-weight: 500;
+}
+
+.result-value {
+    font-size: 1.1rem;
+    color: #8c5d67;
+    font-weight: 600;
+}
+
+.result-value.highlight {
+    color: #c93b6e;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.cost-summary {
+    background: linear-gradient(135deg, #fff5f8, #ffe9f2);
+    border: 1px solid #ffccdd;
+    border-radius: 14px;
+    padding: 18px 22px;
+    font-size: 0.98rem;
+    color: #5c3a41;
+    line-height: 1.7;
+    min-height: 0;
+    transition: all 0.3s ease;
+}
+
+.cost-summary:empty {
+    display: none;
+}
+
+.summary-total-highlight {
+    color: #c93b6e;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* ===================================================
    Contact Section
    =================================================== */
 .contact-box {
@@ -504,5 +729,23 @@ body {
 
     .section-title h2 {
         font-size: 1.5rem;
+    }
+
+    .welcome-banner {
+        padding: 24px 18px;
+    }
+
+    .welcome-text {
+        font-size: 1.1rem;
+    }
+
+    .estimator-card {
+        padding: 24px 18px;
+    }
+
+    .result-row {
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
     }
 }
