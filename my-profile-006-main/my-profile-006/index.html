@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Developer Portfolio - ฐรนิดา สระทองแอ่น</title>
+    <title>My Developer Portfolio - ฐรนิดา สระทองแอ่น (Portfolio 2.0)</title>
     <!-- Google Fonts: Prompt สำหรับภาษาไทยที่อ่านง่ายและสวยงาม -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,15 +19,22 @@
     <header class="navbar">
         <div class="nav-container">
             <a href="#" class="logo">🌸 Chan.<span>Portfolio</span></a>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#about">เกี่ยวกับฉัน</a></li>
-                    <li><a href="#skills">ทักษะ</a></li>
-                    <li><a href="#projects">ผลงาน</a></li>
-                    <li><a href="#estimator">ประมาณการค่าบริการ</a></li>
-                    <li><a href="#contact">ติดต่อ</a></li>
-                </ul>
-            </nav>
+            <div class="nav-wrapper">
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#about">เกี่ยวกับฉัน</a></li>
+                        <li><a href="#skills">ทักษะ</a></li>
+                        <li><a href="#projects">ผลงาน</a></li>
+                        <li><a href="#estimator">ประมาณการค่าบริการ</a></li>
+                        <li><a href="#contact">ติดต่อ</a></li>
+                    </ul>
+                </nav>
+                <!-- Feature 03: Dark Mode Toggle Button (ระบบสลับโหมดมืด/สว่าง) -->
+                <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="สลับโหมดมืดและสว่าง" title="สลับโหมดมืด / สว่าง">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-text">โหมดมืด</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -62,7 +69,7 @@
                         <p class="subtitle">ชื่อเล่น: <strong>ฌาน</strong> | รหัสนักศึกษา: <strong>68219010006</strong></p>
                         
                         <div class="bio-text">
-                            <p>ยินดีต้อนรับเข้าสู่เว็บไซต์ Portfolio ของฉัน!</p>
+                            <p>ยินดีต้อนรับเข้าสู่เว็บไซต์ Portfolio ของฉัน! มุ่งมั่นพัฒนาเว็บไซต์ที่สวยงาม ใช้งานง่าย และตอบโจทย์ผู้ใช้งานจริง</p>
                         </div>
 
                         <!-- ส่วนคติประจำใจ (Motto) -->
@@ -124,7 +131,7 @@
             </div>
         </section>
 
-        <!-- 3. ส่วนผลงาน (Projects) -->
+        <!-- 3. ส่วนผลงาน (Projects) พร้อมระบบ Filter & Modal -->
         <section id="projects" class="section projects-section">
             <div class="container">
                 <div class="section-title">
@@ -132,9 +139,17 @@
                     <p>ชิ้นงานที่สร้างสรรค์และพัฒนาต่อยอด</p>
                 </div>
 
+                <!-- Feature 01: Project Filter – ระบบกรองผลงานตามหมวดหมู่ -->
+                <div class="project-filter-container">
+                    <button class="filter-btn active" data-filter="all">📁 ทั้งหมด (All)</button>
+                    <button class="filter-btn" data-filter="web">💻 เว็บไซต์ (Web)</button>
+                    <button class="filter-btn" data-filter="tools">🧮 เครื่องมือ (Tools)</button>
+                    <button class="filter-btn" data-filter="design">🎨 ออกแบบ (Design)</button>
+                </div>
+
                 <div class="projects-grid">
                     <!-- Project 1 -->
-                    <article class="project-card">
+                    <article class="project-card" data-category="web" data-project="1">
                         <div class="project-img-wrapper">
                             <img src="project_preview.png" alt="ภาพตัวอย่างโปรเจกต์ My Developer Profile">
                         </div>
@@ -148,11 +163,75 @@
                                 <span>JavaScript</span>
                             </div>
                             <div class="project-actions">
-                                <a href="#about" class="btn-link">ดูรายละเอียด</a>
+                                <!-- Feature 04: Project Details – ปุ่มดูรายละเอียดเพื่อเปิด Modal -->
+                                <button type="button" class="btn-link btn-view-details" data-project="1">🔍 ดูรายละเอียด</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card" data-category="tools" data-project="2">
+                        <div class="project-img-wrapper project-img-placeholder">
+                            <div class="project-badge-icon">🧮</div>
+                            <span class="placeholder-tag">Cost Estimator App</span>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Interactive Tool</span>
+                            <h3>Website Cost Estimator</h3>
+                            <p>ระบบประมาณการค่าบริการพัฒนาเว็บไซต์ คำนวณตามจำนวนหน้าแบบ Real-time พร้อมตรวจสอบความถูกต้องของข้อมูล</p>
+                            <div class="tech-stack">
+                                <span>JavaScript</span>
+                                <span>DOM API</span>
+                                <span>CSS3</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link btn-view-details" data-project="2">🔍 ดูรายละเอียด</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card" data-category="web" data-project="3">
+                        <div class="project-img-wrapper">
+                            <img src="IMG_20260516_215430_845(1).jpg" alt="ภาพตัวอย่างโปรเจกต์ Student Activity Tracker">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Web Project</span>
+                            <h3>Student Activity & Task Tracker</h3>
+                            <p>เว็บแอปพลิเคชันบันทึกกิจกรรมและติดตามงานการเรียนในรายวิชา พัฒนาเพื่อช่วยให้นักศึกษาจัดการภาระงานได้อย่างเป็นระบบ</p>
+                            <div class="tech-stack">
+                                <span>HTML5</span>
+                                <span>CSS Grid</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link btn-view-details" data-project="3">🔍 ดูรายละเอียด</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="project-card" data-category="design" data-project="4">
+                        <div class="project-img-wrapper project-img-placeholder design-theme">
+                            <div class="project-badge-icon">🎨</div>
+                            <span class="placeholder-tag">UI/UX Design Kit</span>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">UI/UX Design</span>
+                            <h3>Pastel Dream UI Design System</h3>
+                            <p>ชุดแนวทางการออกแบบ UI และ Component System ในโทนพาสเทล ให้ความรู้สึกอบอุ่น สบายตา และมีเอกลักษณ์เฉพาะตัว</p>
+                            <div class="tech-stack">
+                                <span>Design System</span>
+                                <span>CSS Variables</span>
+                                <span>Figma</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link btn-view-details" data-project="4">🔍 ดูรายละเอียด</button>
                             </div>
                         </div>
                     </article>
                 </div>
+            </div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════════════════ -->
@@ -191,17 +270,64 @@
             </div>
         </section>
 
-        <!-- 4. ส่วนติดต่อ (Contact) -->
+        <!-- 4. ส่วนติดต่อ (Contact) พร้อม Feature 02: Contact Form -->
         <section id="contact" class="section contact-section">
             <div class="container">
                 <div class="section-title">
                     <h2>ติดต่อฉัน (Contact)</h2>
                     <p>ยินดีที่ได้แลกเปลี่ยนความรู้และร่วมงานพัฒนาโปรเจกต์</p>
                 </div>
-                <div class="contact-box">
-                    <p>📍 <strong>สถาบันการศึกษา:</strong> แผนกเทคโนโลยีสารสนเทศ / คอมพิวเตอร์</p>
-                    <p>💬 <strong>รหัสนักศึกษา:</strong> 68219010006</p>
-                    <p>🌐 <strong>ส่งงานผ่าน:</strong> Google Classroom & GitHub Repository (my-profile)</p>
+
+                <div class="contact-grid-container">
+                    <!-- ข้อมูลการติดต่อเดิม (คงไว้ 100%) -->
+                    <div class="contact-box">
+                        <div class="contact-box-header">
+                            <span class="contact-info-icon">📌</span>
+                            <h3>ข้อมูลติดต่อส่วนตัว</h3>
+                        </div>
+                        <p>📍 <strong>สถาบันการศึกษา:</strong> แผนกเทคโนโลยีสารสนเทศ / คอมพิวเตอร์</p>
+                        <p>💬 <strong>รหัสนักศึกษา:</strong> 68219010006</p>
+                        <p>🌐 <strong>ส่งงานผ่าน:</strong> Google Classroom & GitHub Repository (my-profile)</p>
+                        <div class="contact-status-badge">
+                            <span>✨ เปิดรับงานฟรีแลนซ์และการร่วมงานโปรเจกต์</span>
+                        </div>
+                    </div>
+
+                    <!-- Feature 02: Contact Form – แบบฟอร์มติดต่อพร้อมตรวจสอบข้อมูล -->
+                    <div class="contact-form-card">
+                        <div class="contact-form-header">
+                            <span class="contact-info-icon">💌</span>
+                            <h3>ส่งข้อความถึงฉัน (Send Message)</h3>
+                            <p>กรอกแบบฟอร์มด้านล่างเพื่อส่งข้อความหรือสอบถามข้อมูล</p>
+                        </div>
+
+                        <form id="contactForm" class="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="contactName">ชื่อ - นามสกุล <span class="required-star">*</span></label>
+                                <input type="text" id="contactName" name="name" placeholder="เช่น คุณสมชาย ใจดี" autocomplete="name">
+                                <span class="form-feedback" id="nameFeedback"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactEmail">อีเมล (Email) <span class="required-star">*</span></label>
+                                <input type="email" id="contactEmail" name="email" placeholder="เช่น name@example.com" autocomplete="email">
+                                <span class="form-feedback" id="emailFeedback"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactMessage">ข้อความของคุณ <span class="required-star">*</span></label>
+                                <textarea id="contactMessage" name="message" rows="4" placeholder="พิมพ์ข้อความที่ต้องการส่งถึงฉันที่นี่..."></textarea>
+                                <span class="form-feedback" id="messageFeedback"></span>
+                            </div>
+
+                            <button type="submit" id="submitContactBtn" class="btn-submit-contact">
+                                <span>🚀 ส่งข้อความ</span>
+                            </button>
+                        </form>
+
+                        <!-- ข้อความแจ้งเตือนผลลัพธ์ (Alert message) -->
+                        <div id="contactFormAlert" class="contact-alert" style="display: none;"></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -210,10 +336,21 @@
     <!-- Footer ส่วนท้ายหน้าเว็บ -->
     <footer class="footer">
         <div class="footer-container">
-            <p>© 2026 <strong>ฐรนิดา สระทองแอ่น (ฌาน)</strong> - My Developer Portfolio</p>
-            <p class="footer-sub">พัฒนาด้วยความตั้งใจ 💖 | My Profile Project</p>
+            <p>© 2026 <strong>ฐรนิดา สระทองแอ่น (ฌาน)</strong> - My Developer Portfolio 2.0</p>
+            <p class="footer-sub">พัฒนาด้วยความตั้งใจ 💖 | เสริมศักยภาพด้วย Vibe Coding AI</p>
         </div>
     </footer>
+
+    <!-- Feature 04: Project Details Modal (หน้าต่างแสดงรายละเอียดผลงาน) -->
+    <div id="projectModal" class="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-dialog">
+            <button id="modalCloseBtn" class="modal-close-btn" type="button" aria-label="ปิดหน้าต่าง">&times;</button>
+            <div id="modalContent" class="modal-content-area">
+                <!-- ข้อมูลจะถูกแสดงผลด้วย JavaScript ตามโปรเจกต์ที่เลือก -->
+            </div>
+        </div>
+    </div>
 
 </body>
 </html>
