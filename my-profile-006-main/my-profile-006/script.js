@@ -6,9 +6,6 @@
 // --------------------------------------------------------------------------
 // ส่วนที่ 1: ระบบข้อความต้อนรับผู้เข้าชม (Personalized Welcome) [ระบบเดิม]
 // --------------------------------------------------------------------------
-// 1.1 ใช้ prompt() รับชื่อผู้เข้าชมเว็บไซต์
-let visitorName = prompt("กรุณากรอกชื่อของคุณเพื่อเข้าชมเว็บไซต์ Portfolio:");
-
 // ดึง Element ที่ใช้แสดงผลข้อความต้อนรับบนหน้าเว็บไซต์
 const welcomeText = document.getElementById("welcomeText");
 const changeNameBtn = document.getElementById("changeNameBtn");
@@ -26,18 +23,22 @@ function displayWelcomeMessage(name) {
   }
 }
 
-// เรียกใช้เพื่อแสดงผลบนหน้าเว็บไซต์ทันที
-displayWelcomeMessage(visitorName);
+// 1.1 ใช้ prompt() รับชื่อผู้เข้าชมเว็บไซต์เฉพาะหน้าหลักที่มีส่วนต้อนรับ
+if (welcomeText) {
+  let visitorName = prompt("กรุณากรอกชื่อของคุณเพื่อเข้าชมเว็บไซต์ Portfolio:");
+  // เรียกใช้เพื่อแสดงผลบนหน้าเว็บไซต์ทันที
+  displayWelcomeMessage(visitorName);
 
-// เพิ่มความสามารถให้ผู้ใช้กดปุ่มแก้ไขชื่อเพื่อทดสอบ prompt() ได้อีกครั้ง
-if (changeNameBtn) {
-  changeNameBtn.addEventListener("click", function () {
-    let newName = prompt("กรุณากรอกชื่อของคุณใหม่:");
-    if (newName !== null) {
-      visitorName = newName;
-      displayWelcomeMessage(visitorName);
-    }
-  });
+  // เพิ่มความสามารถให้ผู้ใช้กดปุ่มแก้ไขชื่อเพื่อทดสอบ prompt() ได้อีกครั้ง
+  if (changeNameBtn) {
+    changeNameBtn.addEventListener("click", function () {
+      let newName = prompt("กรุณากรอกชื่อของคุณใหม่:");
+      if (newName !== null) {
+        visitorName = newName;
+        displayWelcomeMessage(visitorName);
+      }
+    });
+  }
 }
 
 
@@ -473,3 +474,80 @@ window.addEventListener("keydown", function (e) {
     closeProjectModal();
   }
 });
+
+
+// ==========================================================================
+// FEATURE 05: REGISTER FORM (ระบบหน้าแบบฟอร์มสมัครสมาชิก)
+// ==========================================================================
+const registerForm = document.getElementById("registerForm");
+const registerFormAlert = document.getElementById("registerFormAlert");
+const regPasswordInput = document.getElementById("regPassword");
+const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+if (togglePasswordBtn && regPasswordInput) {
+  togglePasswordBtn.addEventListener("click", function () {
+    const isPassword = regPasswordInput.type === "password";
+    regPasswordInput.type = isPassword ? "text" : "password";
+    togglePasswordBtn.textContent = isPassword ? "🙈" : "👁️";
+  });
+}
+
+if (registerForm) {
+  registerForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const phone = document.getElementById("regPhone").value.trim();
+    const birthDate = document.getElementById("birthDate").value;
+    const educationLevel = document.getElementById("educationLevel").value;
+    const genderRadio = registerForm.querySelector('input[name="gender"]:checked');
+    const gender = genderRadio ? genderRadio.value : "-";
+
+    const selectedHobbies = Array.from(
+      registerForm.querySelectorAll('input[name="hobbies"]:checked')
+    ).map(cb => cb.value);
+    const hobbiesText = selectedHobbies.length > 0 ? selectedHobbies.join(", ") : "ไม่ได้ระบุ";
+
+    if (registerFormAlert) {
+      registerFormAlert.className = "contact-alert success";
+      registerFormAlert.innerHTML = `
+        <strong>🎉 สมัครสมาชิกสำเร็จเรียบร้อย!</strong><br>
+        ยินดีต้อนรับคุณ <strong>${escapeHtml(fullName)}</strong> เข้าสู่สมาชิกของ Chan.Portfolio ✨
+        <ul class="register-summary-list">
+          <li>📧 <strong>อีเมล:</strong> ${escapeHtml(email)}</li>
+          <li>📱 <strong>เบอร์โทรศัพท์:</strong> ${escapeHtml(phone)}</li>
+          <li>🎂 <strong>วันเดือนปีเกิด:</strong> ${escapeHtml(birthDate)}</li>
+          <li>👤 <strong>เพศ:</strong> ${escapeHtml(gender)}</li>
+          <li>🎨 <strong>งานอดิเรก:</strong> ${escapeHtml(hobbiesText)}</li>
+          <li>🎓 <strong>ระดับการศึกษา:</strong> ${escapeHtml(educationLevel)}</li>
+        </ul>
+      `;
+      registerFormAlert.style.display = "block";
+      registerFormAlert.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    registerForm.reset();
+    if (regPasswordInput && togglePasswordBtn) {
+      regPasswordInput.type = "password";
+      togglePasswordBtn.textContent = "👁️";
+    }
+  });
+
+  registerForm.addEventListener("reset", function () {
+    if (registerFormAlert) {
+      registerFormAlert.style.display = "none";
+      registerFormAlert.innerHTML = "";
+    }
+    if (regPasswordInput && togglePasswordBtn) {
+      regPasswordInput.type = "password";
+      togglePasswordBtn.textContent = "👁️";
+    }
+  });
+}
